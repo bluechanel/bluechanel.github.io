@@ -21,13 +21,6 @@ export function Footer({ className }: FooterProps) {
         </div>
 
         <a
-          href="/feed.xml"
-          className="mt-2 sm:mt-0 text-sm text-gray-600 dark:text-gray-400 hover:underline"
-        >
-          RSS 订阅
-        </a>
-
-        <a
           href="https://mermaid.wileyzhang.com/"
           target="_blank"
           rel="noopener noreferrer"
