@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FC } from "react";
-import { Sun, Moon, Search, Menu, X } from "lucide-react";
+import { Sun, Moon, Search, Menu, X, Rss } from "lucide-react";
 import { useTheme } from "next-themes";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -313,8 +313,17 @@ export const Navbar: FC<{}> = ({ }) => {
                         ))}
                     </div>
 
-                    {/* Search & Theme toggle buttons */}
+                    {/* RSS, search & theme toggle buttons */}
                     <div className="absolute right-0 flex items-center space-x-2">
+                        <a
+                            href="/feed.xml"
+                            className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700"
+                            aria-label="RSS 订阅"
+                            title="RSS 订阅"
+                        >
+                            <Rss className="h-5 w-5 text-gray-700 dark:text-gray-300" />
+                        </a>
+
                         <button
                             className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700"
                             onClick={() => setIsSearchOpen(true)}
