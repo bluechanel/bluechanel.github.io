@@ -32,7 +32,7 @@ export function PostCard({ className, index = 0, post }: PostCardProps) {
                         <img
                             {...coverImageProps(post.cover)}
                             sizes="(max-width: 640px) calc(100vw - 2rem), 384px"
-                            alt="封面图片"
+                            alt={post.title}
                             loading={index === 0 ? 'eager' : 'lazy'}
                             fetchPriority={index === 0 ? 'high' : 'auto'}
                             decoding="async"

@@ -6,6 +6,13 @@ import photos from '@/data/gallay.json';
 import { Photo } from "@/types/photo";
 import { FadeIn } from '@/components/motion';
 import { coverImageProps } from '@/lib/cover-image';
+import { pageMetadata } from '@/lib/site';
+
+export const metadata = pageMetadata({
+  title: 'Wiley Blog | AI/LLM developer blog',
+  description: '一个专注于人工智能、大型语言模型开发和前沿技术见解的技术博客。',
+  path: '/',
+});
 const liveImages: Photo[] = photos.slice(0, 3);
 
 export default function Home() {
@@ -42,7 +49,7 @@ export default function Home() {
                       <img
                         {...coverImageProps(post.cover)}
                         sizes="(max-width: 768px) calc(100vw - 2rem), (max-width: 1024px) 50vw, 384px"
-                        alt="封面图片"
+                        alt={post.title}
                         loading={index === 0 ? 'eager' : 'lazy'}
                         fetchPriority={index === 0 ? 'high' : 'auto'}
                         decoding="async"

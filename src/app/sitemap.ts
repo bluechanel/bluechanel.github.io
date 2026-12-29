@@ -27,26 +27,44 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
   
-  // 静态页面的 URL
+  // 静态页面的 URL。lastModified 不要写 new Date()：每次构建都会刷新，
+  // 对搜索引擎等于谎报更新时间；首页/文章列表用最新文章的更新时间，其余不写。
+  const latestPostDate = posts.length
+    ? new Date(Math.max(...posts.map(post => new Date(post.updateDate).getTime())))
+    : undefined;
   const staticUrls: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
+      lastModified: latestPostDate,
+      changeFrequency: 'weekly',
       priority: 1,
     },
     {
+      url: `${baseUrl}/posts`,
+      lastModified: latestPostDate,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/books`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.5,
     },
     {
-        url: `${baseUrl}/films`,
-        lastModified: new Date(),
-        changeFrequency: 'monthly',
-        priority: 0.5,
-    }
+      url: `${baseUrl}/films`,
+      changeFrequency: 'monthly',
+      priority: 0.5,
+    },
+    {
+      url: `${baseUrl}/gallary`,
+      changeFrequency: 'monthly',
+      priority: 0.5,
+    },
+    {
+      url: `${baseUrl}/about`,
+      changeFrequency: 'yearly',
+      priority: 0.5,
+    },
   ];
 
   // 合并静态页面、读书笔记和动态生成的文章页面

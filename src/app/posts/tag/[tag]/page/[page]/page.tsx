@@ -1,4 +1,5 @@
 import { getPaginatedPostsByTag, getAllTags } from '@/lib/posts';
+import { pageMetadata } from '@/lib/site';
 import { PostCard } from '@/components/postcard';
 import { Pagination } from '@/components/pagination';
 import { TagCloud } from '@/components/tag-cloud';
@@ -18,16 +19,20 @@ export async function generateMetadata({ params }: PageProps) {
   const pageNumber = parseInt(page, 10);
 
   if (isNaN(pageNumber) || pageNumber < 1) {
-    return {
-      title: `标签: ${decodedTag} | Wiley`,
+    return pageMetadata({
+      title: `标签: ${decodedTag}`,
       description: `查看所有标签为 "${decodedTag}" 的文章`,
-    };
+      path: `/posts/tag/${encodeURIComponent(decodedTag)}`,
+    });
   }
 
-  return {
-    title: `标签: ${decodedTag} | 第${pageNumber}页 | Wiley`,
+  return pageMetadata({
+    title: `标签: ${decodedTag} | 第${pageNumber}页`,
     description: `标签 "${decodedTag}" 的文章列表第${pageNumber}页`,
-  };
+    path: pageNumber === 1
+      ? `/posts/tag/${encodeURIComponent(decodedTag)}`
+      : `/posts/tag/${encodeURIComponent(decodedTag)}/page/${pageNumber}`,
+  });
 }
 
 // 生成所有可能的标签和页面路径

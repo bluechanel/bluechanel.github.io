@@ -11,7 +11,7 @@ import { Comment } from '@/components/comment';
 import ReadingProgress from '@/components/reading-progress';
 import { FadeIn } from '@/components/motion';
 import { buildNoteJsonLd } from '@/lib/jsonld';
-import { absoluteUrl } from '@/lib/site';
+import { absoluteUrl, pageMetadata } from '@/lib/site';
 
 // Notion Status select → 中文展示
 const STATUS_LABELS: Record<string, string> = {
@@ -28,16 +28,17 @@ export async function generateMetadata({
   const { id } = await params;
   const note = await getNoteData(id);
 
-  return {
-    title: `${note.bookName}-WileyZhang`,
+  return pageMetadata({
+    title: `《${note.bookName}》读书笔记`,
     description: `《${note.bookName}》${note.author}的读书笔记`,
+    path: `/books/${note.id}`,
+    image: note.cover ? `/posts/${note.cover}` : undefined,
+    type: 'article',
     // 告知 Agent/LLM 本笔记的 Markdown 版本位置
-    alternates: {
-      types: {
-        'text/markdown': absoluteUrl(`/books/${note.id}.md`),
-      },
+    alternateTypes: {
+      'text/markdown': absoluteUrl(`/books/${note.id}.md`),
     },
-  }
+  })
 }
 
 // 这个函数会在构建时生成所有可能的笔记路径

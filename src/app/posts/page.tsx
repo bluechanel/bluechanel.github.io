@@ -2,13 +2,15 @@ import { getPaginatedPostsData, getAllTags } from '@/lib/posts';
 import { PostCard } from '@/components/postcard';
 import { Pagination } from '@/components/pagination';
 import { TagCloud } from '@/components/tag-cloud';
+import { pageMetadata } from '@/lib/site';
 
 export async function generateMetadata(props: { params: any }) {
   const params = await props.params
-  return {
-    title: `文章 | Wiley`,
+  return pageMetadata({
+    title: '文章',
     description: '一个专注于人工智能、大型语言模型开发和前沿技术见解的技术博客。分享在人工智能和大型语言模型方面的实践经验和深入分析。涉及的技术栈包括，LangGraph，RAG，Agent，MCP，Python，NextJS，LLM等',
-  }
+    path: '/posts',
+  })
 }
 
 export default function Posts() {

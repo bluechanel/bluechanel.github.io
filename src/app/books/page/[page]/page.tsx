@@ -1,4 +1,5 @@
 import douban from "@/data/douban.json";
+import { pageMetadata } from '@/lib/site';
 import { getPaginatedNotesData, getSortedNotesData } from "@/lib/notes";
 import { NoteCard } from "@/components/notecard";
 import { Pagination } from "@/components/pagination";
@@ -16,24 +17,27 @@ export async function generateMetadata({ params }: PageProps) {
   const pageNumber = parseInt(page, 10);
 
   if (isNaN(pageNumber) || pageNumber < 1) {
-    return {
-      title: `读书 | Wiley`,
+    return pageMetadata({
+      title: "读书",
       description: "读书笔记与最近在看的书",
-    };
+      path: "/books",
+    });
   }
 
-  // 第 1 页的规范地址是 /books，这里复用相同标题避免重复
+  // 第 1 页的规范地址是 /books，canonical 也指回 /books 避免重复收录
   if (pageNumber === 1) {
-    return {
-      title: `读书 | Wiley`,
+    return pageMetadata({
+      title: "读书",
       description: "读书笔记与最近在看的书",
-    };
+      path: "/books",
+    });
   }
 
-  return {
-    title: `读书 | 第${pageNumber}页 | Wiley`,
+  return pageMetadata({
+    title: `读书 | 第${pageNumber}页`,
     description: `读书笔记第${pageNumber}页`,
-  };
+    path: `/books/page/${pageNumber}`,
+  });
 }
 
 // 生成所有可能的页面路径（1..N；第 1 页与 /books 内容相同）

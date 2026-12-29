@@ -6,12 +6,17 @@ import { ThemeProvider } from "next-themes";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import Script from "next/script";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/site";
 
 export const metadata: Metadata = {
     metadataBase: new URL(SITE_URL),
     icons: {
-        icon: "/favicon.png",
+        // favicon-32 / apple-touch-icon 由 optimize-images.mjs 构建前从 favicon.png 生成
+        icon: [
+            { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+            { url: "/favicon.png", sizes: "250x250", type: "image/png" },
+        ],
+        apple: "/apple-touch-icon.png",
     },
     title: {
         template: "%s | Wiley Blog",
@@ -45,14 +50,13 @@ export const metadata: Metadata = {
     openGraph: {
         type: "website",
         locale: "zh_CN",
-        url: "https://wileyzhang.com",
         title: "Wiley Blog | AI/LLM developer blog",
         description:
             "一个专注于人工智能、大型语言模型开发和前沿技术见解的技术博客。分享在人工智能和大型语言模型方面的实践经验和深入分析。涉及的技术栈包括，LangGraph，RAG，Agent，MCP，Python，NextJS，LLM等",
         siteName: "Wiley Blog",
         images: [
             {
-                url: "https://wileyzhang.com/cover.jpg",
+                url: DEFAULT_OG_IMAGE,
                 width: 1200,
                 height: 630,
                 alt: "Wiley Blog | AI/LLM developer blog",
@@ -67,7 +71,9 @@ export const metadata: Metadata = {
         creator: "@wileyzhang",
     },
     alternates: {
-        canonical: "https://wileyzhang.com",
+        types: {
+            "application/rss+xml": `${SITE_URL}/feed.xml`,
+        },
     },
     verification: {
         google: "m9WkslZ46bN3h4BjbYDbDkPOTvaTuDgVtZnUez_AXPc",
@@ -76,7 +82,7 @@ export const metadata: Metadata = {
 
 const RootLayout: FC<{ children: ReactNode }> = async ({ children }) => {
     return (
-        <html lang="en" dir="ltr" suppressHydrationWarning>
+        <html lang="zh-CN" dir="ltr" suppressHydrationWarning>
             <GoogleAnalytics gaId="G-9QC19VEKH0" />
             <body className="flex-1 w-full max-w-6xl mx-auto px-4 lg:px-8 min-h-screen flex flex-col bg-gray-100 dark:bg-gray-950">
                 <Script

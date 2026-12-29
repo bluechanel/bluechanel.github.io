@@ -1,4 +1,5 @@
 import { getPaginatedPostsData, getSortedPostsData, getAllTags } from '@/lib/posts';
+import { pageMetadata } from '@/lib/site';
 import { PostCard } from '@/components/postcard';
 import { Pagination } from '@/components/pagination';
 import { TagCloud } from '@/components/tag-cloud';
@@ -15,16 +16,18 @@ export async function generateMetadata({ params }: { params: Promise<{ page: str
   const pageNumber = parseInt(page, 10);
   
   if (isNaN(pageNumber) || pageNumber < 1) {
-    return {
-      title: `文章 | Wiley`,
+    return pageMetadata({
+      title: '文章',
       description: '一个专注于人工智能、大型语言模型开发和前沿技术见解的技术博客。分享在人工智能和大型语言模型方面的实践经验和深入分析。涉及的技术栈包括，LangGraph，RAG，Agent，MCP，Python，NextJS，LLM等',
-    };
+      path: '/posts',
+    });
   }
 
-  return {
-    title: `文章 | 第${pageNumber}页 | Wiley`,
+  return pageMetadata({
+    title: `文章 | 第${pageNumber}页`,
     description: `文章列表第${pageNumber}页 - 一个专注于人工智能、大型语言模型开发和前沿技术见解的技术博客。分享在人工智能和大型语言模型方面的实践经验和深入分析。涉及的技术栈包括，LangGraph，RAG，Agent，MCP，Python，NextJS，LLM等`,
-  };
+    path: pageNumber === 1 ? '/posts' : `/posts/page/${pageNumber}`,
+  });
 }
 
 // 生成所有可能的页面路径

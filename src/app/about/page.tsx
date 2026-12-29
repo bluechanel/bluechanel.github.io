@@ -22,11 +22,14 @@ import {
   Zap,
 } from "lucide-react";
 import { FadeIn } from "@/components/motion";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About Me",
   description: "Learn more about Wiley Zhang, an AI/LLM developer.",
-};
+  path: "/about",
+  image: "/avatar.png",
+});
 
 export default function AboutPage() {
   return (
@@ -63,7 +66,7 @@ export default function AboutPage() {
                     <div className="flex items-center justify-center lg:justify-start gap-2">
                       <LinkIcon className="w-4 h-4" />
                       <a
-                        href="https://wileyzhang.com"
+                        href="https://www.wileyzhang.com"
                         className="hover:text-green-500 transition-colors"
                       >
                         wileyzhang.com
