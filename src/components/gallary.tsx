@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { useState } from 'react';
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
@@ -21,12 +20,17 @@ export default function PhotoGalleryWithLightbox({ photos }: { photos: Photo[] }
             onClick={() => setIndex(idx)} // 2. 点击时设置当前图片的索引
           >
             <div className='relative w-full h-48'>
-              <Image
-                src={image.src}
+              {/* 网格只用小尺寸变体（srcSet 已在 gallay.json 里），2400 原图留给 lightbox；
+                  静态导出下 next/image 不生成 srcSet，所以用原生 img */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={image.srcSet?.[0]?.src ?? image.src}
+                srcSet={image.srcSet?.map((s) => `${s.src} ${s.width}w`).join(', ')}
                 alt={image.description || "生活照片"}
-                fill
                 sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 33vw"
-                className="object-cover transition-transform duration-300 group-hover:scale-105"
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
               />
             </div>
             <div className="p-4">

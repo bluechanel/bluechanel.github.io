@@ -41,7 +41,7 @@ export default function AboutPage() {
                 <div className="text-center lg:text-left">
                   <div className="relative w-48 h-48 mx-auto lg:mx-0 mb-6 rounded-full">
                     <Image
-                      src="/avatar.png"
+                      src="/avatar-384.webp"
                       alt="Wiley Zhang"
                       fill
                       className="object-contain drop-shadow-2xl"
