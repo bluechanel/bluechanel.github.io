@@ -12,11 +12,22 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: '#fff',
     categories: ['AI', 'Blog'],
     lang: "zh",
+    // favicon-32 / apple-touch-icon 由 optimize-images.mjs 构建前从 favicon.png 生成
     icons: [
       {
-        src: '/favicon.ico',
-        sizes: 'any',
-        type: 'image/x-icon',
+        src: '/favicon-32.png',
+        sizes: '32x32',
+        type: 'image/png',
+      },
+      {
+        src: '/apple-touch-icon.png',
+        sizes: '180x180',
+        type: 'image/png',
+      },
+      {
+        src: '/favicon.png',
+        sizes: '250x250',
+        type: 'image/png',
       },
     ],
   }

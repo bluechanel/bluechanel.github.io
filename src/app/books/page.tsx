@@ -3,13 +3,15 @@ import { getPaginatedNotesData } from "@/lib/notes";
 import { NoteCard } from "@/components/notecard";
 import { Pagination } from "@/components/pagination";
 import { Info } from "lucide-react";
+import { pageMetadata } from "@/lib/site";
 
 export async function generateMetadata(props: { params: any }) {
   const params = await props.params;
-  return {
-    title: `读书 | Wiley`,
+  return pageMetadata({
+    title: "读书",
     description: "读书笔记与最近在看的书",
-  };
+    path: "/books",
+  });
 }
 
 export default async function BookPage(props: { params: any }) {

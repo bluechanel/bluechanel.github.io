@@ -12,7 +12,7 @@ import { Comment } from '@/components/comment';
 import ReadingProgress from '@/components/reading-progress';
 import { FadeIn } from '@/components/motion';
 import { buildPostJsonLd } from '@/lib/jsonld';
-import { absoluteUrl } from '@/lib/site';
+import { absoluteUrl, pageMetadata } from '@/lib/site';
 
 // 读书笔记已迁到 /books/{id}，旧 URL /posts/{id} 需要静态重定向
 const noteIdSet = () => new Set(getAllNoteIds().map((p) => p.params.id));
@@ -35,16 +35,17 @@ export async function generateMetadata({
     return {};
   }
 
-  return {
-    title: `${post.title}-WileyZhang`,
+  return pageMetadata({
+    title: post.title,
     description: post.description,
+    path: `/posts/${post.id}`,
+    image: post.cover ? `/posts/${post.cover}` : undefined,
+    type: 'article',
     // 告知 Agent/LLM 本文的 Markdown 版本位置（Cloudflare "Markdown for Agents" 的静态等价物）
-    alternates: {
-      types: {
-        'text/markdown': absoluteUrl(`/posts/${post.id}.md`),
-      },
+    alternateTypes: {
+      'text/markdown': absoluteUrl(`/posts/${post.id}.md`),
     },
-  }
+  })
 }
 
 // 这个函数会在构建时生成所有可能的文章路径（含读书笔记的旧 URL 重定向页）
@@ -89,7 +90,7 @@ export default async function Post({
           <FadeIn direction="none">
             <div className="relative h-64 sm:h-96 w-full">
               {postData.cover ? (
-                <Image src={postData.cover} alt="文章封面" className="object-cover" fill/>
+                <Image src={postData.cover} alt={postData.title} className="object-cover" fill/>
               ) : (
                 <div className="absolute inset-0 bg-gradient-to-br from-blue-400 to-purple-500" />
               )}

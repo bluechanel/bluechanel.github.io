@@ -1,12 +1,14 @@
 import douban from "@/data/douban.json";
 import { Info } from "lucide-react";
+import { pageMetadata } from "@/lib/site";
 
 export async function generateMetadata(props: { params: any }) {
   const params = await props.params;
-  return {
-    title: `观影 | Wiley`,
+  return pageMetadata({
+    title: "观影",
     description: "观影，展示我的生活瞬间，记录我的生活。",
-  };
+    path: "/films",
+  });
 }
 
 export default async function FilmPage(props: { params: any }) {

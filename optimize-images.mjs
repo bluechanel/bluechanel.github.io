@@ -60,4 +60,17 @@ if (
   generated += 1;
 }
 
+// favicon：250px 原图 54 KB，每页都加载；生成 32px 浏览器图标 + 180px Apple touch icon
+for (const [out, width] of [
+  ['favicon-32.png', 32],
+  ['apple-touch-icon.png', 180],
+]) {
+  const src = path.join(root, 'public', 'favicon.png');
+  const dest = path.join(root, 'public', out);
+  if (await isStale(src, dest)) {
+    await sharp(src).resize({ width, height: width }).png({ palette: true, quality: 90 }).toFile(dest);
+    generated += 1;
+  }
+}
+
 console.log(`optimize-images: ${generated} variant(s) generated`);
