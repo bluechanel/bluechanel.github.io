@@ -5,6 +5,7 @@ import PhotoGalleryWithLightbox from '@/components/gallary';
 import photos from '@/data/gallay.json';
 import { Photo } from "@/types/photo";
 import { FadeIn } from '@/components/motion';
+import { coverImageProps } from '@/lib/cover-image';
 const liveImages: Photo[] = photos.slice(0, 3);
 
 export default function Home() {
@@ -14,7 +15,7 @@ export default function Home() {
     <div className="min-h-screen text-gray-800 dark:text-gray-200">
       <FadeIn>
         <section className="container mx-auto px-4 py-12 flex flex-col md:flex-row items-center gap-8">
-          <Image src="/avatar.png" alt="头像" width={128} height={128} />
+          <Image src="/avatar-384.webp" alt="头像" width={128} height={128} loading="eager" />
           <div>
             <h2 className="text-2xl font-bold mb-3">Hi，我是 Wiley 👋</h2>
             <p className="mb-4">一名热爱技术与创作的开发者，专注 AI 应用开发与知识管理。喜欢写作、电影和一切有趣的事物。</p>
@@ -35,7 +36,18 @@ export default function Home() {
                 <article className="bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 ease-in-out">
                   <div className="relative h-48 w-full">
                     {post.cover ? (
-                      <Image src={`/posts/${post.cover}`} alt="封面图片" fill className="object-cover" />
+                      // 原生 img + srcSet：静态导出下 next/image 不生成多尺寸，
+                      // 变体由 optimize-images.mjs 在构建前生成
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        {...coverImageProps(post.cover)}
+                        sizes="(max-width: 768px) calc(100vw - 2rem), (max-width: 1024px) 50vw, 384px"
+                        alt="封面图片"
+                        loading={index === 0 ? 'eager' : 'lazy'}
+                        fetchPriority={index === 0 ? 'high' : 'auto'}
+                        decoding="async"
+                        className="absolute inset-0 h-full w-full object-cover"
+                      />
                     ) : (
                       <div className="absolute inset-0 bg-gradient-to-br from-blue-400 to-purple-500" />
                     )}

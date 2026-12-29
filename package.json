@@ -4,8 +4,9 @@
   "license": "MIT",
   "private": true,
   "scripts": {
-    "build": "next build && node flatten-agent-md.mjs",
-    "dev": "next --turbopack",
+    "build": "node optimize-images.mjs && next build && node flatten-agent-md.mjs",
+    "dev": "node optimize-images.mjs && next --turbopack",
+    "optimize:images": "node optimize-images.mjs",
     "start": "next start",
     "sync:douban": "node scripts/sync-douban.mjs",
     "sync:notion": "node scripts/sync-notion.mjs",

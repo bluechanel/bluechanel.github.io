@@ -1,8 +1,8 @@
 import React from 'react';
 import { format } from 'date-fns';
-import Image from 'next/image';
 import Link from 'next/link';
 import { FadeIn } from '@/components/motion';
+import { coverImageProps } from '@/lib/cover-image';
 
 type PostCardProps = {
     className?: string;
@@ -26,7 +26,18 @@ export function PostCard({ className, index = 0, post }: PostCardProps) {
                 className="bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 ease-in-out w-full max-w-sm justify-self-start">
                 <div className="relative h-48 w-full">
                     {post.cover ? (
-                        <Image src={`/posts/${post.cover}`} alt="封面图片" fill className="object-cover" />
+                        // 原生 img + srcSet：静态导出下 next/image 不生成多尺寸，
+                        // 变体由 optimize-images.mjs 在构建前生成
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                            {...coverImageProps(post.cover)}
+                            sizes="(max-width: 640px) calc(100vw - 2rem), 384px"
+                            alt="封面图片"
+                            loading={index === 0 ? 'eager' : 'lazy'}
+                            fetchPriority={index === 0 ? 'high' : 'auto'}
+                            decoding="async"
+                            className="absolute inset-0 h-full w-full object-cover"
+                        />
                     ) : (
                         <div className="absolute inset-0 bg-gradient-to-br from-blue-400 to-purple-500" />
                     )}

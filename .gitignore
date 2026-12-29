@@ -58,3 +58,8 @@ tmp
 /content/gallery/*.avif
 /content/gallery/*.heic
 /content/gallery/*.heif
+
+# optimize-images.mjs 构建前生成的 WebP 变体（CI 构建时重新生成，不进仓库）
+/public/avatar-384.webp
+/public/posts/cover/*-480.webp
+/public/posts/cover/*-800.webp
