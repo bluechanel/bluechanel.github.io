@@ -98,7 +98,7 @@ const applyDarkModeStyles = (container: HTMLElement) => {
 };
 
 export const Navbar: FC<{}> = ({ }) => {
-    const { theme, setTheme } = useTheme();
+    const { setTheme, resolvedTheme } = useTheme();
     const pathname = usePathname();
 
     // State for preventing hydration mismatch with next-themes
@@ -187,7 +187,7 @@ export const Navbar: FC<{}> = ({ }) => {
                                             const isDark =
                                                 document.documentElement.classList.contains('dark') ||
                                                 document.body.classList.contains('dark') ||
-                                                theme === 'dark';
+                                                resolvedTheme === 'dark';
 
                                             if (isDark) {
                                                 applyDarkModeStyles(container);
@@ -334,19 +334,21 @@ export const Navbar: FC<{}> = ({ }) => {
 
                         {/* Theme toggle - only render icon after mount to avoid hydration mismatch */}
                         {mounted ? (
-                            theme === "dark" ? (
+                            resolvedTheme === "dark" ? (
                                 <button
-                                    className="p-2 rounded-full hover:bg-gray-700"
+                                    className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700"
                                     onClick={() => setTheme("light")}
+                                    aria-label="切换到浅色模式"
                                 >
-                                    <Sun className="h-5 w-5 text-gray-100" />
+                                    <Sun className="h-5 w-5 text-gray-700 dark:text-gray-300" />
                                 </button>
                             ) : (
                                 <button
-                                    className="p-2 rounded-full hover:bg-gray-200"
+                                    className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700"
                                     onClick={() => setTheme("dark")}
+                                    aria-label="切换到深色模式"
                                 >
-                                    <Moon className="h-5 w-5 text-gray-900" />
+                                    <Moon className="h-5 w-5 text-gray-700 dark:text-gray-300" />
                                 </button>
                             )
                         ) : (
